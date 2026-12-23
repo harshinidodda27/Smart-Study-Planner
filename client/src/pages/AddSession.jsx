@@ -1,5 +1,8 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function AddSession() {
     const [subject, setSubject] = useState("");
@@ -21,7 +24,7 @@ function AddSession() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/sessions",
+                `${API_URL}/api/sessions`,
                 {
                     method: "POST",
                     headers: {

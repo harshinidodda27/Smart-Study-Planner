@@ -1,5 +1,8 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function EditSession() {
     const { id } = useParams();
@@ -20,7 +23,7 @@ function EditSession() {
                 const token = localStorage.getItem("token");
 
                 const response = await fetch(
-                    "http://localhost:5000/api/sessions",
+                    `${API_URL}/api/sessions`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -34,7 +37,11 @@ function EditSession() {
                     throw new Error(data.message || "Failed to load session");
                 }
 
-                const session = data.find(item => item._id === id);
+                const sessionList = Array.isArray(data)
+                    ? data
+                    : data.sessions || [];
+
+                const session = sessionList.find(item => item._id === id);
 
                 if (!session) {
                     throw new Error("Study session not found");
@@ -65,7 +72,7 @@ function EditSession() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:5000/api/sessions/${id}`,
+                `${API_URL}/api/sessions/${id}`,
                 {
                     method: "PUT",
                     headers: {

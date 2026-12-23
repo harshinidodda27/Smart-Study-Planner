@@ -1,5 +1,8 @@
+
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function Dashboard() {
     const [sessions, setSessions] = useState([]);
@@ -22,7 +25,7 @@ function Dashboard() {
 
     const fetchSessions = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/sessions", {
+            const response = await fetch(`${API_URL}/api/sessions`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -49,7 +52,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/sessions/${id}`,
+                `${API_URL}/api/sessions/${id}`,
                 {
                     method: "DELETE",
                     headers: {
