@@ -8,6 +8,14 @@ const studySessionRoutes = require("./routes/studySessionRoutes");
 
 // Load environment variables
 dotenv.config();
+
+// Create Express application
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
 // Connect to MongoDB Atlas
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
@@ -17,22 +25,17 @@ mongoose.connect(process.env.MONGO_URI)
         console.log("MongoDB connection error:", error);
     });
 
-// Create Express application
-const app = express();
-
-// Middleware
-app.use(cors());
-app.use(express.json());
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/sessions", studySessionRoutes);
+
 // Test route
 app.get("/", (req, res) => {
     res.send("Smart Study Planner API is running!");
 });
 
-// Server port
-const PORT = 5000;
+// Use hosting platform port or local port
+const PORT = process.env.PORT || 5000;
 
 // Start server
 app.listen(PORT, () => {
